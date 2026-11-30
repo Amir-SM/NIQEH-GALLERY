@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { NiqehLogo } from '@/components/ui/niqeh-logo';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export type NiqehNavTab = 'explore' | 'collection' | 'about' | 'faq';
 
@@ -16,12 +15,12 @@ interface NiqehSidebarProps {
   onQuickMessage: (msg: string) => void;
 }
 
-const NAV_ITEMS: {
+export const GALLERY_NAV_ITEMS: {
   id: NiqehNavTab;
   label: string;
 }[] = [
   { id: 'explore', label: 'ویترین' },
-  { id: 'collection', label: 'پلاک‌ها' },
+  { id: 'collection', label: 'مجموعه پلاک‌ها' },
   { id: 'about', label: 'آشنایی با گالری' },
   { id: 'faq', label: 'سوالات متداول' },
 ];
@@ -161,7 +160,7 @@ function SidebarDuotoneIcon({
   }
 }
 
-function SupportConciergeIcon() {
+export function SupportConciergeIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -214,7 +213,6 @@ export function NiqehSidebar({
   onClose,
   onQuickMessage,
 }: NiqehSidebarProps) {
-  const [supportPinned, setSupportPinned] = useState(false);
   const [isCompactViewport, setIsCompactViewport] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 1023px)').matches
@@ -228,15 +226,6 @@ export function NiqehSidebar({
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
   }, []);
-
-  useEffect(() => {
-    if (!supportPinned) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSupportPinned(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [supportPinned]);
 
   const mobileSheetBody = (
     <div className="flex h-full flex-col justify-between gap-4">
@@ -263,7 +252,7 @@ export function NiqehSidebar({
 
         {/* Navigation Links */}
         <nav aria-label="منوی اصلی گالری" className="flex flex-col gap-1.5">
-          {NAV_ITEMS.map((item) => {
+          {GALLERY_NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
@@ -312,7 +301,7 @@ export function NiqehSidebar({
                 onClose();
               }}
               aria-label="تلگرام NIQEH"
-              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-[#B23838] dark:text-slate-300 cursor-pointer"
+              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-[#229ED9] dark:text-slate-300 dark:hover:text-[#38B6F0] cursor-pointer"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -330,7 +319,7 @@ export function NiqehSidebar({
                 onClose();
               }}
               aria-label="اینستاگرام NIQEH"
-              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-[#B23838] dark:text-slate-300 cursor-pointer"
+              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-[#E1306C] dark:text-slate-300 dark:hover:text-[#F0568C] cursor-pointer"
             >
               <Instagram className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -342,7 +331,7 @@ export function NiqehSidebar({
                 onClose();
               }}
               aria-label="تماس با کارگاه"
-              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-[#B23838] dark:text-slate-300 cursor-pointer"
+              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 cursor-pointer"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -353,143 +342,21 @@ export function NiqehSidebar({
   );
 
   return (
-    <>
-      {/* Desktop Right-Side Rail */}
-      <aside
+    <Sheet
+      open={isOpen && isCompactViewport}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        dir="rtl"
         aria-label="منوی اصلی گالری"
-        aria-hidden={!isOpen}
-        className={`hidden lg:flex h-full shrink-0 flex-col items-start justify-between gap-4 whitespace-nowrap bg-transparent transition-all duration-300 ease-out ${
-          isOpen
-            ? 'w-[184px] overflow-visible px-5 py-6 opacity-100'
-            : 'pointer-events-none w-0 overflow-hidden px-0 py-0 opacity-0'
-        }`}
+        className="w-[272px] bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-l border-slate-200/70 dark:border-slate-800"
       >
-        <nav aria-label="منوی اصلی گالری" className="flex flex-col gap-4">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={isActive ? 'page' : undefined}
-                onClick={() => onSelectTab(item.id)}
-                className="group flex items-center gap-3 text-right cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B23838] rounded-full"
-              >
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-150 ${
-                    isActive
-                      ? 'neu-circle text-[#B23838]'
-                      : 'neu-circle text-slate-500 group-hover:text-[#B23838] dark:text-slate-400 dark:group-hover:text-[#B23838]'
-                  }`}
-                >
-                  <SidebarDuotoneIcon type={item.id} active={isActive} />
-                </span>
-                <span
-                  className={`text-xs transition-colors ${
-                    isActive
-                      ? 'font-bold text-[#1D1F27] dark:text-slate-100'
-                      : 'font-medium text-slate-500 group-hover:text-slate-800 dark:text-slate-400 dark:group-hover:text-slate-200'
-                  }`}
-                >
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Bottom Support Icon: Reveals Telegram, Instagram & Phone on hover */}
-        <div
-          className="group relative z-30 flex items-center pt-6"
-          onMouseLeave={() => setSupportPinned(false)}
-        >
-          <div
-            className={`absolute bottom-full right-0 pb-3 flex flex-col gap-2.5 transition-all duration-200 ease-out ${
-              supportPinned
-                ? 'pointer-events-auto translate-y-0 opacity-100'
-                : 'pointer-events-none translate-y-2 opacity-0 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100'
-            }`}
-          >
-            <Tooltip>
-              <TooltipTrigger
-                onClick={() => {
-                  onQuickMessage('کانال تلگرام گالری: @niqeh_gold');
-                  setSupportPinned(false);
-                }}
-                aria-label="تلگرام NIQEH"
-                className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-all duration-150 delay-75 hover:scale-105 hover:text-[#B23838] dark:text-slate-400 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 -translate-x-[0.5px] fill-current"
-                  aria-hidden="true"
-                >
-                  <path d="M21.94 4.66c.2-.9-.32-1.26-.96-1.02L2.64 10.72c-.86.34-.85.83-.15 1.05l4.7 1.47 10.9-6.88c.51-.31.98-.14.6.2L9.86 14.53l-.34 4.86c.5 0 .72-.23 1-.5l2.39-2.32 4.97 3.67c.91.5 1.56.24 1.79-.84L21.94 4.66z" />
-                </svg>
-              </TooltipTrigger>
-              <TooltipContent side="left">تلگرام گالری</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger
-                onClick={() => {
-                  onQuickMessage('صفحه اینستاگرام: @niqeh.gold');
-                  setSupportPinned(false);
-                }}
-                aria-label="اینستاگرام NIQEH"
-                className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-all duration-150 delay-50 hover:scale-105 hover:text-[#B23838] dark:text-slate-400 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
-              >
-                <Instagram className="h-4 w-4" aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent side="left">اینستاگرام</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger
-                onClick={() => {
-                  onQuickMessage('مشاوره تلفنی کارگاه: ۰۲۱-۲۲۰۰۴۸۱۰');
-                  setSupportPinned(false);
-                }}
-                aria-label="تماس با کارگاه"
-                className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-all duration-150 hover:scale-105 hover:text-[#B23838] dark:text-slate-400 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-              </TooltipTrigger>
-              <TooltipContent side="left">تماس تلفنی</TooltipContent>
-            </Tooltip>
-          </div>
-
-          <Tooltip>
-            <TooltipTrigger
-              onClick={() => setSupportPinned((prev) => !prev)}
-              aria-label="پشتیبانی و ارتباط با کارگاه"
-              aria-expanded={supportPinned}
-              className="neu-circle flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-all duration-200 group-hover:scale-105 group-hover:text-[#B23838] dark:text-slate-400 dark:group-hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
-            >
-              <SupportConciergeIcon />
-            </TooltipTrigger>
-            <TooltipContent side="left">پشتیبانی</TooltipContent>
-          </Tooltip>
-        </div>
-      </aside>
-
-      {/* Mobile & Tablet Right-Side Sheet (Matches Left UserProfileMenu Drawer) */}
-      <Sheet
-        open={isOpen && isCompactViewport}
-        onOpenChange={(open) => {
-          if (!open) onClose();
-        }}
-      >
-        <SheetContent
-          side="right"
-          showCloseButton={false}
-          dir="rtl"
-          aria-label="منوی اصلی گالری"
-          className="w-[272px] bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-l border-slate-200/70 dark:border-slate-800"
-        >
-          {mobileSheetBody}
-        </SheetContent>
-      </Sheet>
-    </>
+        {mobileSheetBody}
+      </SheetContent>
+    </Sheet>
   );
 }

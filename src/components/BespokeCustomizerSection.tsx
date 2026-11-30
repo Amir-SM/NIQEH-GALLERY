@@ -14,6 +14,7 @@ import { CartItem, ChainOption, FinishOption } from '../types/store';
 
 interface BespokeCustomizerSectionProps {
   onAddCustomPlaque: (item: CartItem) => void;
+  embedded?: boolean;
 }
 
 type PlaqueShape = 'rectangle' | 'circle' | 'oval';
@@ -44,6 +45,7 @@ const SHAPE_DATA: Record<
 
 export function BespokeCustomizerSection({
   onAddCustomPlaque,
+  embedded = false,
 }: BespokeCustomizerSectionProps) {
   const [shape, setShape] = useState<PlaqueShape>('rectangle');
   const [finish, setFinish] = useState<FinishOption>('مات ابریشمی');
@@ -84,8 +86,15 @@ export function BespokeCustomizerSection({
         : 'from-[#EBD189] via-[#D7B35A] to-[#E6C776]';
 
   return (
-    <section id="bespoke" className="bg-transparent py-4 sm:py-6">
-      <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
+    <section
+      id="bespoke"
+      className={embedded ? 'bg-transparent' : 'bg-transparent py-4 sm:py-6'}
+    >
+      <div
+        className={
+          embedded ? 'w-full' : 'mx-auto max-w-[1380px] px-6 lg:px-10'
+        }
+      >
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Right Column (RTL Start): Interactive Live Plaque Preview + Craftsmanship Visual */}
           <div className="flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-b from-[#DDE6ED] to-[#EDF2F5] dark:from-[#212636] dark:to-[#191D29] p-6 sm:p-10 lg:col-span-6">

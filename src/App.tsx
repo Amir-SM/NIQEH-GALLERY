@@ -11,8 +11,7 @@ import { FaqSection } from './components/FaqSection';
 import { NotFoundView } from './components/NotFoundView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { WishlistSection } from './components/WishlistSection';
-import { NiqehCatalogQueue } from './components/niqeh/NiqehCatalogQueue';
-import { NiqehCenterStage } from './components/niqeh/NiqehCenterStage';
+import { NiqehLandingHome } from './components/niqeh/NiqehLandingHome';
 import { NiqehNavTab, NiqehSidebar } from './components/niqeh/NiqehSidebar';
 import { NiqehTopBar } from './components/niqeh/NiqehTopBar';
 import { UserProfileMenu } from './components/niqeh/UserProfileMenu';
@@ -38,18 +37,13 @@ export default function App() {
       ? '404'
       : 'explore'
   );
-  const [spotlightProduct, setSpotlightProduct] = useState<GoldPlaqueProduct>(
-    GOLD_PLAQUE_PRODUCTS[0]
-  );
   const [collectionCategory, setCollectionCategory] =
     useState<PlaqueCategory>('all');
   const [selectedProduct, setSelectedProduct] =
     useState<GoldPlaqueProduct | null>(null);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() =>
-    typeof window === 'undefined' ? true : window.innerWidth >= 1024
-  );
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [dashboardSection, setDashboardSection] =
     useState<DashboardSection>('overview');
@@ -120,14 +114,9 @@ export default function App() {
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
-    const handleViewportChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        setIsSidebarOpen(false);
-        setIsUserMenuOpen(false);
-      } else {
-        setIsSidebarOpen(true);
-        setIsUserMenuOpen(false);
-      }
+    const handleViewportChange = () => {
+      setIsSidebarOpen(false);
+      setIsUserMenuOpen(false);
     };
     mq.addEventListener('change', handleViewportChange);
     return () => mq.removeEventListener('change', handleViewportChange);
@@ -313,16 +302,7 @@ export default function App() {
     return newOrder;
   };
 
-  const handleStepSpotlight = (dir: 1 | -1) => {
-    const featured = GOLD_PLAQUE_PRODUCTS.slice(0, 4);
-    const idx = featured.findIndex((p) => p.id === spotlightProduct.id);
-    const currentIdx = idx >= 0 ? idx : 0;
-    const nextIdx = (currentIdx + dir + featured.length) % featured.length;
-    setSpotlightProduct(featured[nextIdx]);
-  };
-
   const handleOpenProductDetail = (product: GoldPlaqueProduct) => {
-    setSpotlightProduct(product);
     setSelectedProduct(product);
     setActiveView('product');
   };
@@ -403,18 +383,26 @@ export default function App() {
         ? activeView
         : null;
 
-  const hasAnyRailOpen = isSidebarOpen || isUserMenuOpen;
-  const mainFrameRoundedClass = hasAnyRailOpen
-    ? `bg-transparent rounded-none border border-transparent shadow-none lg-neu-canvas lg:border-white/60 lg:shadow-[0_8px_28px_rgba(166,177,198,0.22)] lg:dark:border-slate-700/40 lg:dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] lg:mb-3 lg:rounded-[34px] ${
-        !isUserMenuOpen ? 'lg:ml-3' : ''
-      } ${!isSidebarOpen ? 'lg:mr-3' : ''}`
+  const isExploreView = activeView === 'explore';
+  const hasDesktopRailOpen = isUserMenuOpen;
+  const mainFrameRoundedClass = hasDesktopRailOpen
+    ? 'bg-transparent rounded-none border border-transparent shadow-none lg-neu-canvas lg:border-white/60 lg:shadow-[0_8px_28px_rgba(166,177,198,0.22)] lg:dark:border-slate-700/40 lg:dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] lg:mb-3 lg:mr-3 lg:rounded-[34px]'
     : 'bg-transparent rounded-none border border-transparent shadow-none';
+
+  const handleSelectNavTab = (tab: NiqehNavTab) => {
+    if (tab !== 'collection') setCollectionCategory('all');
+    navigateView(tab);
+  };
 
   return (
     <TooltipProvider delay={180}>
       <div
-        className={`min-h-[100svh] overflow-x-hidden lg:h-screen lg:overflow-hidden flex flex-col text-[#1D1F27] dark:text-slate-100 transition-colors duration-300 neu-canvas ${
-          hasAnyRailOpen ? 'lg-rail-backdrop' : ''
+        className={`min-h-[100svh] overflow-x-clip flex flex-col transition-colors duration-300 ${
+          isExploreView
+            ? 'bg-[#FAFAFB] text-[#111319] dark:bg-[#111319] dark:text-slate-100'
+            : `lg:h-screen lg:overflow-hidden text-[#1D1F27] dark:text-slate-100 neu-canvas ${
+                hasDesktopRailOpen ? 'lg-rail-backdrop' : ''
+              }`
         }`}
       >
         <NiqehTopBar
@@ -424,61 +412,54 @@ export default function App() {
           isSidebarOpen={isSidebarOpen}
           isUserMenuOpen={isUserMenuOpen}
           isAuthenticated={isAuthenticated}
+          activeTab={sidebarTab}
           userName={userProfile.fullName}
           userAvatar={userProfile.avatar}
           onGoHome={() => navigateView('explore')}
+          onSelectTab={handleSelectNavTab}
           onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
           onToggleTheme={() => setIsDarkMode((prev) => !prev)}
           onOpenWishlist={() => navigateView('wishlist')}
           onOpenCart={() => setIsCartOpen(true)}
           onProfileClick={handleProfileClick}
+          onQuickMessage={showToast}
         />
 
-        <div className="flex flex-1 min-w-0 w-full flex-col overflow-x-hidden lg:flex-row lg:overflow-hidden">
+        <div
+          className={`flex flex-1 min-w-0 w-full flex-col overflow-x-clip lg:flex-row ${
+            isExploreView ? '' : 'lg:overflow-hidden'
+          }`}
+        >
           <NiqehSidebar
             isOpen={isSidebarOpen}
             activeTab={sidebarTab}
-            onSelectTab={(tab) => {
-              if (tab !== 'collection') setCollectionCategory('all');
-              navigateView(tab);
-            }}
+            onSelectTab={handleSelectNavTab}
             onClose={() => setIsSidebarOpen(false)}
             onQuickMessage={showToast}
           />
 
-          {activeView === 'explore' ? (
-            <main
-              className={`flex flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6 lg:overflow-hidden lg:px-10 transition-all duration-300 ease-out ${mainFrameRoundedClass} ${
-                hasAnyRailOpen ? 'lg:py-5' : 'lg:py-6'
-              }`}
-            >
-              <div className="mx-auto flex w-full max-w-[1320px] flex-1 min-h-0 flex-col justify-center gap-8 lg:flex-row lg:items-center lg:gap-10 xl:gap-12">
-                <NiqehCenterStage
-                  spotlightProduct={spotlightProduct}
-                  isSpotlightWishlisted={wishlistIds.includes(spotlightProduct.id)}
-                  onToggleWishlist={handleToggleWishlist}
-                  onSelectSpotlight={(product) => {
-                    setSpotlightProduct(product);
-                  }}
-                  onStepSpotlight={handleStepSpotlight}
-                  onOpenProductDetail={handleOpenProductDetail}
-                  onQuickAdd={(product) => handleQuickAdd(product)}
-                />
-
-                <NiqehCatalogQueue
-                  products={GOLD_PLAQUE_PRODUCTS}
-                  onSelectProduct={handleOpenProductDetail}
-                  onOpenCollection={() => {
-                    setCollectionCategory('all');
-                    setActiveView('collection');
-                  }}
-                />
-              </div>
+          {isExploreView ? (
+            <main className="flex-1 min-w-0 overflow-x-clip">
+              <NiqehLandingHome
+                products={GOLD_PLAQUE_PRODUCTS}
+                wishlistIds={wishlistIds}
+                onToggleWishlist={handleToggleWishlist}
+                onSelectProduct={handleOpenProductDetail}
+                onQuickAdd={handleQuickAdd}
+                onOpenCollection={(category = 'all') => {
+                  setCollectionCategory(category);
+                  navigateView('collection');
+                }}
+                onNavigateTab={handleSelectNavTab}
+                onOpenWishlist={() => navigateView('wishlist')}
+                onOpenDashboard={handleSelectDashboardSection}
+                onQuickMessage={showToast}
+              />
             </main>
           ) : (
             <main
               className={`flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-3.5 py-4 sm:px-5 lg:px-8 transition-all duration-300 ease-out ${mainFrameRoundedClass} ${
-                hasAnyRailOpen ? 'lg:py-5' : 'lg:py-6'
+                hasDesktopRailOpen ? 'lg:py-5' : 'lg:py-6'
               }`}
             >
               {activeView === 'collection' && (
