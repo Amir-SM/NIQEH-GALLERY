@@ -1,0 +1,8 @@
+{
+  "name": "زرّین آتلیه | گالری تخصصی پلاک‌های تخت طلا",
+  "description": "فروشگاه مینیمال پلاک‌های تخت طلای ۱۸ عیار با تراش دقیق و حکاکی اختصاصی",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
