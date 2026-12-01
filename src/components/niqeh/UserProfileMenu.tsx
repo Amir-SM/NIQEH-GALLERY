@@ -464,13 +464,13 @@ export function UserProfileMenu({
       <aside
         aria-label="منوی پروفایل کاربر"
         aria-hidden={!isOpen}
-        className={`hidden lg:flex lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] shrink-0 flex-col bg-transparent transition-all duration-300 ease-out overflow-hidden ${
+        className={`hidden lg:flex shrink-0 flex-col bg-transparent transition-all duration-300 ease-out overflow-hidden ${
           isOpen
             ? 'w-[244px] px-5 py-5 opacity-100'
             : 'pointer-events-none w-0 px-0 py-0 opacity-0'
         }`}
       >
-        <div className="h-full w-[204px] overflow-y-auto">{menuBody}</div>
+        <div className="h-full w-[204px]">{menuBody}</div>
       </aside>
 
       {/* Mobile & Tablet Left Sheet */}

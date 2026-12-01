@@ -20,7 +20,7 @@ export const GALLERY_NAV_ITEMS: {
   label: string;
 }[] = [
   { id: 'explore', label: 'ویترین' },
-  { id: 'collection', label: 'مجموعه پلاک‌ها' },
+  { id: 'collection', label: 'پلاک‌ها' },
   { id: 'about', label: 'آشنایی با گالری' },
   { id: 'faq', label: 'سوالات متداول' },
 ];

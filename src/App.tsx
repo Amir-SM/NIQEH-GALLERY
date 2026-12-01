@@ -11,7 +11,8 @@ import { FaqSection } from './components/FaqSection';
 import { NotFoundView } from './components/NotFoundView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { WishlistSection } from './components/WishlistSection';
-import { NiqehLandingHome } from './components/niqeh/NiqehLandingHome';
+import { NiqehCatalogQueue } from './components/niqeh/NiqehCatalogQueue';
+import { NiqehCenterStage } from './components/niqeh/NiqehCenterStage';
 import { NiqehNavTab, NiqehSidebar } from './components/niqeh/NiqehSidebar';
 import { NiqehTopBar } from './components/niqeh/NiqehTopBar';
 import { UserProfileMenu } from './components/niqeh/UserProfileMenu';
@@ -36,6 +37,9 @@ export default function App() {
     typeof window !== 'undefined' && !isKnownRootPath(window.location.pathname)
       ? '404'
       : 'explore'
+  );
+  const [spotlightProduct, setSpotlightProduct] = useState<GoldPlaqueProduct>(
+    GOLD_PLAQUE_PRODUCTS[0]
   );
   const [collectionCategory, setCollectionCategory] =
     useState<PlaqueCategory>('all');
@@ -302,7 +306,16 @@ export default function App() {
     return newOrder;
   };
 
+  const handleStepSpotlight = (dir: 1 | -1) => {
+    const featured = GOLD_PLAQUE_PRODUCTS.slice(0, 4);
+    const idx = featured.findIndex((p) => p.id === spotlightProduct.id);
+    const currentIdx = idx >= 0 ? idx : 0;
+    const nextIdx = (currentIdx + dir + featured.length) % featured.length;
+    setSpotlightProduct(featured[nextIdx]);
+  };
+
   const handleOpenProductDetail = (product: GoldPlaqueProduct) => {
+    setSpotlightProduct(product);
     setSelectedProduct(product);
     setActiveView('product');
   };
@@ -383,7 +396,6 @@ export default function App() {
         ? activeView
         : null;
 
-  const isExploreView = activeView === 'explore';
   const hasDesktopRailOpen = isUserMenuOpen;
   const mainFrameRoundedClass = hasDesktopRailOpen
     ? 'bg-transparent rounded-none border border-transparent shadow-none lg-neu-canvas lg:border-white/60 lg:shadow-[0_8px_28px_rgba(166,177,198,0.22)] lg:dark:border-slate-700/40 lg:dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] lg:mb-3 lg:mr-3 lg:rounded-[34px]'
@@ -397,12 +409,8 @@ export default function App() {
   return (
     <TooltipProvider delay={180}>
       <div
-        className={`min-h-[100svh] overflow-x-clip flex flex-col transition-colors duration-300 ${
-          isExploreView
-            ? 'bg-[#FAFAFB] text-[#111319] dark:bg-[#111319] dark:text-slate-100'
-            : `lg:h-screen lg:overflow-hidden text-[#1D1F27] dark:text-slate-100 neu-canvas ${
-                hasDesktopRailOpen ? 'lg-rail-backdrop' : ''
-              }`
+        className={`min-h-[100svh] overflow-x-hidden lg:h-screen lg:overflow-hidden flex flex-col text-[#1D1F27] dark:text-slate-100 transition-colors duration-300 neu-canvas ${
+          hasDesktopRailOpen ? 'lg-rail-backdrop' : ''
         }`}
       >
         <NiqehTopBar
@@ -425,11 +433,7 @@ export default function App() {
           onQuickMessage={showToast}
         />
 
-        <div
-          className={`flex flex-1 min-w-0 w-full flex-col overflow-x-clip lg:flex-row ${
-            isExploreView ? '' : 'lg:overflow-hidden'
-          }`}
-        >
+        <div className="flex flex-1 min-w-0 w-full flex-col overflow-x-hidden lg:flex-row lg:overflow-hidden">
           <NiqehSidebar
             isOpen={isSidebarOpen}
             activeTab={sidebarTab}
@@ -438,23 +442,34 @@ export default function App() {
             onQuickMessage={showToast}
           />
 
-          {isExploreView ? (
-            <main className="flex-1 min-w-0 overflow-x-clip">
-              <NiqehLandingHome
-                products={GOLD_PLAQUE_PRODUCTS}
-                wishlistIds={wishlistIds}
-                onToggleWishlist={handleToggleWishlist}
-                onSelectProduct={handleOpenProductDetail}
-                onQuickAdd={handleQuickAdd}
-                onOpenCollection={(category = 'all') => {
-                  setCollectionCategory(category);
-                  navigateView('collection');
-                }}
-                onNavigateTab={handleSelectNavTab}
-                onOpenWishlist={() => navigateView('wishlist')}
-                onOpenDashboard={handleSelectDashboardSection}
-                onQuickMessage={showToast}
-              />
+          {activeView === 'explore' ? (
+            <main
+              className={`flex flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6 lg:overflow-hidden lg:px-10 transition-all duration-300 ease-out ${mainFrameRoundedClass} ${
+                hasDesktopRailOpen ? 'lg:py-5' : 'lg:py-6'
+              }`}
+            >
+              <div className="mx-auto flex w-full max-w-[1320px] flex-1 min-h-0 flex-col justify-center gap-8 lg:flex-row lg:items-center lg:gap-10 xl:gap-12">
+                <NiqehCenterStage
+                  spotlightProduct={spotlightProduct}
+                  isSpotlightWishlisted={wishlistIds.includes(spotlightProduct.id)}
+                  onToggleWishlist={handleToggleWishlist}
+                  onSelectSpotlight={(product) => {
+                    setSpotlightProduct(product);
+                  }}
+                  onStepSpotlight={handleStepSpotlight}
+                  onOpenProductDetail={handleOpenProductDetail}
+                  onQuickAdd={(product) => handleQuickAdd(product)}
+                />
+
+                <NiqehCatalogQueue
+                  products={GOLD_PLAQUE_PRODUCTS}
+                  onSelectProduct={handleOpenProductDetail}
+                  onOpenCollection={() => {
+                    setCollectionCategory('all');
+                    setActiveView('collection');
+                  }}
+                />
+              </div>
             </main>
           ) : (
             <main

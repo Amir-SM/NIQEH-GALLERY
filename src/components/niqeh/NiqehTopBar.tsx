@@ -135,25 +135,25 @@ export function NiqehTopBar({
   const isUp = priceDelta >= 0;
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-neutral-200/60 bg-white/88 backdrop-blur-md transition-colors duration-200 dark:border-white/8 dark:bg-[#111319]/88">
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 lg:px-8">
-        {/* Start: Mobile Menu Toggle + NIQEH GALLERY Wordmark + Lightweight Desktop Nav */}
-        <div className="flex shrink-0 items-center gap-3 sm:gap-5 lg:gap-8">
+    <header className="relative z-30 w-full max-w-full overflow-x-clip bg-transparent">
+      <div className="flex w-full items-center justify-between gap-1.5 px-3 py-3 sm:gap-2 sm:px-6 sm:py-3.5 lg:px-6">
+        {/* Start: Mobile Menu Toggle + NIQEH Brand Mark + Desktop Header Navigation */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5 lg:gap-5">
           <Tooltip>
             <TooltipTrigger
               onClick={onToggleSidebar}
               aria-label={isSidebarOpen ? 'بستن منوی گالری' : 'باز کردن منوی گالری'}
               aria-expanded={isSidebarOpen}
-              className="group flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200/80 bg-white text-[#1D1F27] transition-colors hover:border-[#B23838]/40 hover:text-[#B23838] dark:border-slate-700/70 dark:bg-[#191D28] dark:text-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
+              className="neu-circle group flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full text-[#1D1F27] transition-all duration-200 hover:text-[#B23838] dark:text-slate-100 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B23838]"
             >
               {isSidebarOpen ? (
                 <PanelRightClose
-                  className="h-4 w-4 stroke-[1.8] transition-transform duration-200 group-hover:scale-105"
+                  className="h-4.5 w-4.5 stroke-[1.8] transition-transform duration-200 group-hover:scale-110"
                   aria-hidden="true"
                 />
               ) : (
                 <Menu
-                  className="h-4 w-4 stroke-[1.8] transition-transform duration-200 group-hover:scale-105"
+                  className="h-4.5 w-4.5 stroke-[1.8] transition-transform duration-200 group-hover:scale-110"
                   aria-hidden="true"
                 />
               )}
@@ -166,28 +166,28 @@ export function NiqehTopBar({
           <button
             type="button"
             onClick={onGoHome}
-            aria-label="NIQEH GALLERY - گالری نیکه"
-            className="group flex items-center gap-2.5 rounded-lg py-1 transition-opacity hover:opacity-85 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B23838] shrink-0"
+            aria-label="گالری نیکه - صفحه اصلی"
+            className="group flex items-center gap-2.5 rounded-xl py-1 transition-opacity hover:opacity-85 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B23838]"
           >
-            <span className="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#B23838] text-white transition-transform duration-200 group-hover:scale-[1.04]">
-              <svg viewBox="0 0 34 36" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
+            <span className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#BD3F3F] to-[#912626] text-white shadow-xs transition-transform duration-200 group-hover:scale-[1.04]">
+              <svg viewBox="0 0 34 36" fill="none" className="h-4 w-4" aria-hidden="true">
                 <line x1="3" y1="3" x2="3" y2="33" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
                 <polygon points="2.5,3 10.6,3 31.5,33 23.4,33" fill="currentColor" />
                 <line x1="31" y1="3" x2="31" y2="33" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
               </svg>
             </span>
-            <span className="flex items-baseline gap-1.5 leading-none whitespace-nowrap">
-              <NiqehLogo className="h-[13px] sm:h-[14px] w-auto text-[#111319] dark:text-slate-100" />
-              <span className="hidden md:inline font-niqeh-display text-[10px] font-semibold tracking-[0.22em] text-neutral-400 dark:text-slate-500">
-                GALLERY
+            <span className="flex flex-col items-start text-right leading-none">
+              <NiqehLogo className="h-[13px] sm:h-[15px] w-auto text-[#1D1F27] dark:text-slate-100" />
+              <span className="mt-1 hidden text-[10px] font-medium text-[#7F8699] dark:text-slate-400 sm:block">
+                گالری طلای ۱۸ عیار
               </span>
             </span>
           </button>
 
-          {/* Lightweight Editorial Navigation Links */}
+          {/* Desktop Navigation Links (Moved from Right Sidebar) */}
           <nav
             aria-label="منوی اصلی گالری"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-1 rounded-full p-1 neu-pill"
           >
             {GALLERY_NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -197,19 +197,13 @@ export function NiqehTopBar({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => onSelectTab(item.id)}
-                  className={`relative py-1 text-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B23838] ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
                     isActive
-                      ? 'font-bold text-[#B23838] dark:text-[#E26A6A]'
-                      : 'font-medium text-neutral-600 hover:text-[#111319] dark:text-slate-300 dark:hover:text-white'
+                      ? 'bg-white font-bold text-[#B23838] shadow-xs dark:bg-[#252A3B] dark:text-[#DC5F5F]'
+                      : 'font-medium text-slate-600 hover:text-[#1D1F27] dark:text-slate-300 dark:hover:text-white'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full bg-[#B23838] dark:bg-[#E26A6A]"
-                    />
-                  )}
                 </button>
               );
             })}
@@ -222,7 +216,7 @@ export function NiqehTopBar({
           <Popover open={goldRateOpen} onOpenChange={setGoldRateOpen}>
             <PopoverTrigger
               aria-label={`نرخ لحظه‌ای طلای ۱۸ عیار: ${formatToman(liveGoldPrice)}`}
-              className={`group flex h-8.5 items-center gap-1.5 sm:gap-2 rounded-full border border-neutral-200/80 bg-neutral-50/80 px-2.5 sm:px-3 text-xs transition-colors hover:border-[#B23838]/40 dark:border-slate-700/70 dark:bg-[#191D28] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
+              className={`neu-pill group flex h-9 items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3.5 text-xs transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
                 goldRateOpen ? 'ring-1 ring-[#B23838]/50' : ''
               }`}
             >
@@ -322,7 +316,7 @@ export function NiqehTopBar({
               onClick={onToggleTheme}
               aria-label={isDarkMode ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'}
               aria-pressed={isDarkMode}
-              className="group relative hidden sm:flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full border border-neutral-200/80 bg-white text-neutral-700 transition-colors hover:border-[#B23838]/40 hover:text-[#B23838] dark:border-slate-700/70 dark:bg-[#191D28] dark:text-slate-200 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
+              className="neu-circle group relative hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 active:scale-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
             >
               <AnimatedThemeIcon isDarkMode={isDarkMode} />
             </TooltipTrigger>
@@ -335,7 +329,7 @@ export function NiqehTopBar({
           <Popover open={supportOpen} onOpenChange={setSupportOpen}>
             <PopoverTrigger
               aria-label="پشتیبانی و ارتباط با گالری"
-              className={`hidden lg:flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full border border-neutral-200/80 bg-white text-neutral-600 transition-colors hover:border-[#B23838]/40 hover:text-[#B23838] dark:border-slate-700/70 dark:bg-[#191D28] dark:text-slate-300 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
+              className={`neu-circle hidden lg:flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:text-[#B23838] dark:text-slate-300 dark:hover:text-[#B23838] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
                 supportOpen ? 'text-[#B23838] ring-1 ring-[#B23838]/40' : ''
               }`}
             >
