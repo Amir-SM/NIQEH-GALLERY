@@ -186,7 +186,7 @@ export function CartDrawer({
                   }}
                   className="h-10 w-full rounded-full bg-[#B23838] text-xs font-medium text-white hover:bg-[#922828] cursor-pointer"
                 >
-                  مشاهده جزئیات و پیگیری سفارش
+                  مشاهده و پیگیری در سفارش‌های من
                 </Button>
                 <Button
                   type="button"
@@ -209,11 +209,11 @@ export function CartDrawer({
             </div>
           ) : step === 'bag' ? (
             <div className="space-y-4">
-              {/* Insured Shipping Status */}
+              {/* Free Nationwide Shipping Status */}
               <div className="rounded-2xl bg-[#F2F6F9] px-4 py-3 text-xs text-slate-700 dark:bg-[#141721] dark:text-slate-300">
                 {qualifiesFreeShipping ? (
                   <span>
-                    ارسال بیمه‌شده اختصاصی برای این سفارش رایگان است.
+                    ارسال رایگان به سراسر کشور برای این سفارش فعال است.
                   </span>
                 ) : (
                   <span>
@@ -221,7 +221,7 @@ export function CartDrawer({
                     <span className="tabular-nums font-semibold text-slate-900 dark:text-slate-100">
                       {formatToman(freeShippingThreshold - subtotal)}
                     </span>{' '}
-                    خرید بیشتر، ارسال بیمه‌شده رایگان می‌شود.
+                    خرید بیشتر، ارسال رایگان به سراسر کشور فعال می‌شود.
                   </span>
                 )}
               </div>
@@ -244,7 +244,7 @@ export function CartDrawer({
                           {item.name}
                         </h3>
                         <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                          {item.finish} · {item.chain}
+                          {item.finish}، {item.chain}
                         </p>
                         {item.engravingText && (
                           <p className="mt-0.5 text-[11px] font-medium text-[#B23838]">
@@ -355,7 +355,7 @@ export function CartDrawer({
                   rows={3}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="تهران، خیابان..."
+                  placeholder="کرمان، الغدیر، بلوار هوانیروز..."
                   className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#B23838] focus:outline-none dark:border-slate-700 dark:bg-[#141721] dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
               </div>
@@ -383,8 +383,7 @@ export function CartDrawer({
               </div>
 
               <p className="rounded-xl bg-[#F6F8FA] p-3 text-[11px] leading-relaxed text-slate-600 dark:bg-[#141721] dark:text-slate-400">
-                امکان تسویه آنلاین یا پرداخت در محل با کارتخوان امن پیک اختصاصی
-                نیکه (ویژه تهران) فراهم است.
+                امکان تسویه آنلاین امن و ارسال رایگان به سراسر کشور همراه با فاکتور رسمی مهر و امضاشده فراهم است.
               </p>
             </form>
           )}
@@ -399,7 +398,7 @@ export function CartDrawer({
                 <span className="tabular-nums">{formatToman(subtotal)}</span>
               </div>
               <div className="flex justify-between text-slate-500 dark:text-slate-400">
-                <span>ارسال بیمه‌شده</span>
+                <span>ارسال رایگان به سراسر کشور</span>
                 <span className="tabular-nums">
                   {shippingFee === 0 ? 'رایگان' : formatToman(shippingFee)}
                 </span>

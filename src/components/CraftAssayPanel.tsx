@@ -47,19 +47,19 @@ export function CraftAssayPanel({
                 </span>
               </div>
               <div className="rounded-2xl border border-slate-200/80 bg-[#F6F8FA] dark:border-slate-700/70 dark:bg-[#161A25] p-4">
-                <span className="block tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  {formatPersianNumber(24)} ساعت
+                <span className="block text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  رایگان
                 </span>
                 <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
-                  ارسال بیمه‌شده تهران
+                  ارسال رایگان به سراسر کشور
                 </span>
               </div>
               <div className="rounded-2xl border border-slate-200/80 bg-[#F6F8FA] dark:border-slate-700/70 dark:bg-[#161A25] p-4">
-                <span className="block tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  {formatPersianNumber(7)} روز
+                <span className="block text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  رسمی
                 </span>
                 <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
-                  ضمانت بازگشت بدون شرط
+                  فاکتور رسمی مهر و امضاشده
                 </span>
               </div>
             </div>
@@ -68,10 +68,10 @@ export function CraftAssayPanel({
           <div className="flex flex-col gap-4 border-t border-slate-100 dark:border-slate-700/70 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
               <p className="font-medium text-slate-900 dark:text-slate-100">
-                تهران، خیابان فرشته، ساختمان آتلیه، واحد ۴
+                کرمان، الغدیر، بلوار هوانیروز
               </p>
               <p className="tabular-nums">
-                شنبه تا پنج‌شنبه · ۱۰:۳۰ تا ۱۹:۳۰ · ۰۲۱-۲۲۰۰۴۸۱۰
+                شنبه تا پنج‌شنبه، ۱۰:۳۰ تا ۱۹:۳۰ — ۰۲۱-۲۲۰۰۴۸۱۰
               </p>
             </div>
 

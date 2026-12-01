@@ -11,8 +11,7 @@ import { FaqSection } from './components/FaqSection';
 import { NotFoundView } from './components/NotFoundView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { WishlistSection } from './components/WishlistSection';
-import { NiqehCatalogQueue } from './components/niqeh/NiqehCatalogQueue';
-import { NiqehCenterStage } from './components/niqeh/NiqehCenterStage';
+import { NiqehShowcaseLanding } from './components/niqeh/NiqehShowcaseLanding';
 import { NiqehNavTab, NiqehSidebar } from './components/niqeh/NiqehSidebar';
 import { NiqehTopBar } from './components/niqeh/NiqehTopBar';
 import { UserProfileMenu } from './components/niqeh/UserProfileMenu';
@@ -38,9 +37,6 @@ export default function App() {
       ? '404'
       : 'explore'
   );
-  const [spotlightProduct, setSpotlightProduct] = useState<GoldPlaqueProduct>(
-    GOLD_PLAQUE_PRODUCTS[0]
-  );
   const [collectionCategory, setCollectionCategory] =
     useState<PlaqueCategory>('all');
   const [selectedProduct, setSelectedProduct] =
@@ -51,6 +47,8 @@ export default function App() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [dashboardSection, setDashboardSection] =
     useState<DashboardSection>('overview');
+  const [openOrderDetailNonce, setOpenOrderDetailNonce] = useState(0);
+  const [ordersListNonce, setOrdersListNonce] = useState(0);
   const [authInitialMode, setAuthInitialMode] = useState<'login' | 'register'>(
     'login'
   );
@@ -252,7 +250,7 @@ export default function App() {
       estimatedDelivery: 'فردا، بازه ۱۰ تا ۱۴',
       status: 'preparing',
       statusLabel: 'در حال آماده‌سازی در کارگاه',
-      courierName: 'پیک بیمه‌شده اختصاصی نیکه',
+      courierName: 'ارسال رایگان به سراسر کشور نیکه',
       trackingNumber: `NIQ-${8842000 + orders.length}`,
       recipientName: payload.fullName,
       recipientPhone: payload.phone,
@@ -282,13 +280,13 @@ export default function App() {
         {
           id: 'step-3',
           title: 'حکاکی لیزری و صدور شناسنامه ۷۵۰',
-          description: 'ثبت مهر کارگاه و صدور شناسنامه رسمی طلا.',
+          description: 'ثبت مهر کارگاه و صدور فاکتور رسمی مهر و امضاشده.',
           completed: false,
         },
         {
           id: 'step-4',
-          title: 'تحویل به پیک بیمه‌شده اختصاصی',
-          description: 'ارسال با پوشش بیمه کامل تا آدرس شما.',
+          title: 'ارسال رایگان به سراسر کشور',
+          description: 'بسته‌بندی ایمن موم‌مهر و ارسال رایگان تا آدرس شما.',
           completed: false,
         },
         {
@@ -306,16 +304,7 @@ export default function App() {
     return newOrder;
   };
 
-  const handleStepSpotlight = (dir: 1 | -1) => {
-    const featured = GOLD_PLAQUE_PRODUCTS.slice(0, 4);
-    const idx = featured.findIndex((p) => p.id === spotlightProduct.id);
-    const currentIdx = idx >= 0 ? idx : 0;
-    const nextIdx = (currentIdx + dir + featured.length) % featured.length;
-    setSpotlightProduct(featured[nextIdx]);
-  };
-
   const handleOpenProductDetail = (product: GoldPlaqueProduct) => {
-    setSpotlightProduct(product);
     setSelectedProduct(product);
     setActiveView('product');
   };
@@ -336,6 +325,9 @@ export default function App() {
       setAuthInitialMode('login');
       setActiveView('auth');
       return;
+    }
+    if (section === 'orders') {
+      setOrdersListNonce((n) => n + 1);
     }
     setDashboardSection(section);
     setActiveView('dashboard');
@@ -409,7 +401,11 @@ export default function App() {
   return (
     <TooltipProvider delay={180}>
       <div
-        className={`min-h-[100svh] overflow-x-hidden lg:h-screen lg:overflow-hidden flex flex-col text-[#1D1F27] dark:text-slate-100 transition-colors duration-300 neu-canvas ${
+        className={`${
+          activeView === 'explore'
+            ? 'h-[100svh] overflow-hidden'
+            : 'min-h-[100svh] overflow-x-hidden lg:h-screen lg:overflow-hidden'
+        } flex flex-col text-[#1D1F27] dark:text-slate-100 transition-colors duration-300 neu-canvas ${
           hasDesktopRailOpen ? 'lg-rail-backdrop' : ''
         }`}
       >
@@ -430,10 +426,9 @@ export default function App() {
           onOpenWishlist={() => navigateView('wishlist')}
           onOpenCart={() => setIsCartOpen(true)}
           onProfileClick={handleProfileClick}
-          onQuickMessage={showToast}
         />
 
-        <div className="flex flex-1 min-w-0 w-full flex-col overflow-x-hidden lg:flex-row lg:overflow-hidden">
+        <div className="flex flex-1 min-h-0 min-w-0 w-full flex-col overflow-x-hidden lg:flex-row lg:overflow-hidden">
           <NiqehSidebar
             isOpen={isSidebarOpen}
             activeTab={sidebarTab}
@@ -444,32 +439,23 @@ export default function App() {
 
           {activeView === 'explore' ? (
             <main
-              className={`flex flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6 lg:overflow-hidden lg:px-10 transition-all duration-300 ease-out ${mainFrameRoundedClass} ${
-                hasDesktopRailOpen ? 'lg:py-5' : 'lg:py-6'
-              }`}
+              className={`flex flex-1 min-w-0 min-h-0 overflow-hidden p-0 transition-all duration-300 ease-out ${mainFrameRoundedClass}`}
             >
-              <div className="mx-auto flex w-full max-w-[1320px] flex-1 min-h-0 flex-col justify-center gap-8 lg:flex-row lg:items-center lg:gap-10 xl:gap-12">
-                <NiqehCenterStage
-                  spotlightProduct={spotlightProduct}
-                  isSpotlightWishlisted={wishlistIds.includes(spotlightProduct.id)}
-                  onToggleWishlist={handleToggleWishlist}
-                  onSelectSpotlight={(product) => {
-                    setSpotlightProduct(product);
-                  }}
-                  onStepSpotlight={handleStepSpotlight}
-                  onOpenProductDetail={handleOpenProductDetail}
-                  onQuickAdd={(product) => handleQuickAdd(product)}
-                />
-
-                <NiqehCatalogQueue
-                  products={GOLD_PLAQUE_PRODUCTS}
-                  onSelectProduct={handleOpenProductDetail}
-                  onOpenCollection={() => {
-                    setCollectionCategory('all');
-                    setActiveView('collection');
-                  }}
-                />
-              </div>
+              <NiqehShowcaseLanding
+                products={GOLD_PLAQUE_PRODUCTS}
+                wishlistIds={wishlistIds}
+                onToggleWishlist={handleToggleWishlist}
+                onQuickAdd={(product) => handleQuickAdd(product)}
+                onOpenProductDetail={handleOpenProductDetail}
+                onOpenCollection={(category) => {
+                  setCollectionCategory(category ?? 'all');
+                  setActiveView('collection');
+                }}
+                onOpenAbout={() => setActiveView('about')}
+                onOpenFaq={() => setActiveView('faq')}
+                onOpenWishlist={() => navigateView('wishlist')}
+                onQuickMessage={showToast}
+              />
             </main>
           ) : (
             <main
@@ -534,6 +520,8 @@ export default function App() {
                   user={userProfile}
                   orders={orders}
                   selectedOrderId={selectedOrderId}
+                  openOrderDetailNonce={openOrderDetailNonce}
+                  ordersListNonce={ordersListNonce}
                   wishlistProducts={wishlistProducts}
                   onChangeSection={handleSelectDashboardSection}
                   onSelectOrder={setSelectedOrderId}
@@ -598,7 +586,8 @@ export default function App() {
           onPlaceOrder={handlePlaceOrder}
           onTrackOrder={(orderId) => {
             setSelectedOrderId(orderId);
-            setDashboardSection('tracking');
+            setDashboardSection('orders');
+            setOpenOrderDetailNonce((n) => n + 1);
             setActiveView('dashboard');
             setIsUserMenuOpen(true);
           }}

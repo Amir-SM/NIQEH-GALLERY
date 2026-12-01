@@ -58,19 +58,19 @@ export function AboutUsSection({
                   </span>
                 </div>
                 <div className="rounded-2xl bg-white/75 p-4 dark:bg-[#141721]/85">
-                  <span className="block tabular-nums text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                    {formatPersianNumber(24)} ساعت
+                  <span className="block text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                    رایگان
                   </span>
                   <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
-                    ارسال بیمه‌شده اختصاصی تهران
+                    ارسال رایگان به سراسر کشور
                   </span>
                 </div>
                 <div className="rounded-2xl bg-white/75 p-4 dark:bg-[#141721]/85">
-                  <span className="block tabular-nums text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                    {formatPersianNumber(7)} روز
+                  <span className="block text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                    رسمی
                   </span>
                   <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
-                    ضمانت بازگشت بدون قید و شرط
+                    فاکتور رسمی مهر و امضاشده
                   </span>
                 </div>
               </div>
@@ -82,11 +82,11 @@ export function AboutUsSection({
                 <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                   <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
                     <MapPin className="h-3.5 w-3.5 text-[#B23838]" aria-hidden="true" />
-                    <span>تهران، خیابان فرشته، ساختمان گالری نیکه، واحد ۴</span>
+                    <span>کرمان، الغدیر، بلوار هوانیروز</span>
                   </p>
                   <p className="flex items-center gap-2 tabular-nums">
                     <Phone className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    <span>شنبه تا پنج‌شنبه · ۱۰:۳۰ تا ۱۹:۳۰ · ۰۲۱-۲۲۰۰۴۸۱۰</span>
+                    <span>شنبه تا پنج‌شنبه، ۱۰:۳۰ تا ۱۹:۳۰ — ۰۲۱-۲۲۰۰۴۸۱۰</span>
                   </p>
                 </div>
 

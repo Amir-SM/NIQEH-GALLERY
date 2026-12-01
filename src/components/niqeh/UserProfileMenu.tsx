@@ -24,7 +24,7 @@ interface UserProfileMenuProps {
   onLogout: () => void;
 }
 
-type MenuIconType = 'dashboard' | 'orders' | 'tracking' | 'wishlist' | 'account';
+type MenuIconType = 'dashboard' | 'orders' | 'wishlist' | 'account';
 
 const MENU_ITEMS: {
   id: DashboardSection;
@@ -33,7 +33,6 @@ const MENU_ITEMS: {
 }[] = [
   { id: 'overview', label: 'داشبورد کاربر', icon: 'dashboard' },
   { id: 'orders', label: 'سفارش‌های من', icon: 'orders' },
-  { id: 'tracking', label: 'جزئیات و پیگیری سفارش', icon: 'tracking' },
   { id: 'wishlist', label: 'علاقه‌مندی‌ها', icon: 'wishlist' },
   { id: 'account', label: 'ویرایش اکانت', icon: 'account' },
 ];
@@ -123,38 +122,6 @@ function MenuDuotoneIcon({
           />
           <path
             d="M9.5 12.25H14.5"
-            stroke="currentColor"
-            strokeWidth="1.65"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-
-    case 'tracking':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          className="h-[18px] w-[18px] shrink-0"
-          aria-hidden="true"
-        >
-          <path
-            d="M17.5 10.5C17.5 14.2 12 19.2 12 19.2C12 19.2 6.5 14.2 6.5 10.5C6.5 7.46 8.96 5 12 5C15.04 5 17.5 7.46 17.5 10.5Z"
-            fill="currentColor"
-            fillOpacity={fillOpacity}
-            stroke="currentColor"
-            strokeWidth="1.65"
-            strokeLinejoin="round"
-          />
-          <circle
-            cx="12"
-            cy="10.25"
-            r="2.1"
-            stroke="currentColor"
-            strokeWidth="1.65"
-          />
-          <path
-            d="M5 20.75H19"
             stroke="currentColor"
             strokeWidth="1.65"
             strokeLinecap="round"
@@ -254,10 +221,10 @@ export function UserProfileMenu({
   }, []);
 
   const menuBody = (
-    <div className="flex h-full flex-col justify-between gap-4">
-      <div className="space-y-4">
+    <div className="flex min-h-full flex-col justify-between gap-5">
+      <div className="space-y-5">
         {/* Top Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between px-0.5">
           <span className="text-xs font-bold text-[#1D1F27] dark:text-slate-100">
             حساب کاربری
           </span>
@@ -267,20 +234,20 @@ export function UserProfileMenu({
             size="icon"
             onClick={onClose}
             aria-label="بستن منوی کاربر"
-            className="neu-circle h-7 w-7 rounded-full text-slate-500 hover:text-[#B23838] dark:text-slate-300 cursor-pointer"
+            className="h-7 w-7 rounded-full bg-gradient-to-br from-[#F8FAFD] to-[#E7ECF4] text-slate-500 shadow-[4px_4px_10px_rgba(164,175,198,0.42),-4px_-4px_10px_rgba(255,255,255,0.86)] transition-all hover:scale-105 hover:text-[#B23838] dark:from-[#242938] dark:to-[#191D28] dark:text-slate-300 dark:shadow-[4px_4px_10px_rgba(6,8,14,0.65),-3px_-3px_8px_rgba(48,55,76,0.22)] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
         </div>
 
         {/* User Profile Card */}
-        <div className="neu-card rounded-2xl p-3.5 text-right">
+        <div className="rounded-2xl border border-white/75 bg-gradient-to-br from-[#F7F9FC] to-[#ECEFF6] p-3.5 text-right shadow-[6px_6px_14px_rgba(164,175,198,0.36),-5px_-5px_12px_rgba(255,255,255,0.82),inset_1px_1px_0_rgba(255,255,255,0.8)] dark:border-slate-700/50 dark:from-[#222736] dark:to-[#191D28] dark:shadow-[7px_7px_16px_rgba(6,8,14,0.62),-4px_-4px_12px_rgba(46,53,74,0.2)]">
           <div className="flex items-center gap-3">
             <img
               src={user.avatar}
               alt={isAuthenticated ? user.fullName : 'پروفایل مهمان'}
               referrerPolicy="no-referrer"
-              className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/80 dark:ring-slate-700"
+              className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/90 shadow-xs dark:ring-slate-700"
             />
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-[#1D1F27] dark:text-slate-100">
@@ -320,7 +287,7 @@ export function UserProfileMenu({
                 }}
                 className={`group flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-right text-xs transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838] ${
                   active
-                    ? 'neu-card font-bold text-[#B23838]'
+                    ? 'border border-white/75 bg-gradient-to-br from-[#F7F9FC] to-[#ECEFF6] font-bold text-[#B23838] shadow-[5px_5px_12px_rgba(164,175,198,0.34),-4px_-4px_10px_rgba(255,255,255,0.82)] dark:border-slate-700/50 dark:from-[#222736] dark:to-[#191D28] dark:text-[#DC5F5F] dark:shadow-[5px_5px_12px_rgba(6,8,14,0.58),-3px_-3px_9px_rgba(46,53,74,0.18)]'
                     : 'font-medium text-slate-600 hover:bg-white/60 hover:text-[#1D1F27] dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white'
                 }`}
               >
@@ -464,13 +431,13 @@ export function UserProfileMenu({
       <aside
         aria-label="منوی پروفایل کاربر"
         aria-hidden={!isOpen}
-        className={`hidden lg:flex shrink-0 flex-col bg-transparent transition-all duration-300 ease-out overflow-hidden ${
+        className={`hidden lg:flex lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] shrink-0 flex-col bg-transparent transition-all duration-300 ease-out overflow-hidden ${
           isOpen
-            ? 'w-[244px] px-5 py-5 opacity-100'
-            : 'pointer-events-none w-0 px-0 py-0 opacity-0'
+            ? 'w-[252px] opacity-100'
+            : 'pointer-events-none w-0 opacity-0'
         }`}
       >
-        <div className="h-full w-[204px]">{menuBody}</div>
+        <div className="h-full w-[252px] overflow-y-auto px-5 py-5">{menuBody}</div>
       </aside>
 
       {/* Mobile & Tablet Left Sheet */}
@@ -485,7 +452,7 @@ export function UserProfileMenu({
           showCloseButton={false}
           dir="rtl"
           aria-label="منوی کاربر"
-          className="w-[272px] bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-r border-slate-200/70 dark:border-slate-800"
+          className="w-[276px] overflow-y-auto bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-r border-slate-200/70 dark:border-slate-800"
         >
           {menuBody}
         </SheetContent>

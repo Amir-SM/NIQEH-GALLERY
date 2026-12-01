@@ -3,6 +3,13 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
   ATELIER_CRAFT_IMAGE,
   CHAIN_OPTIONS,
   CHAIN_SURCHARGE_TOMAN,
@@ -14,6 +21,7 @@ import { CartItem, ChainOption, FinishOption } from '../types/store';
 
 interface BespokeCustomizerSectionProps {
   onAddCustomPlaque: (item: CartItem) => void;
+  embedded?: boolean;
 }
 
 type PlaqueShape = 'rectangle' | 'circle' | 'oval';
@@ -44,11 +52,12 @@ const SHAPE_DATA: Record<
 
 export function BespokeCustomizerSection({
   onAddCustomPlaque,
+  embedded = false,
 }: BespokeCustomizerSectionProps) {
   const [shape, setShape] = useState<PlaqueShape>('rectangle');
   const [finish, setFinish] = useState<FinishOption>('مات ابریشمی');
   const [chain, setChain] = useState<ChainOption>('زنجیر ظریف ۴۰ سانتی‌متر');
-  const [engravingText, setEngravingText] = useState('۱۴۰۵ · زرّین');
+  const [engravingText, setEngravingText] = useState('۱۴۰۵ - زرّین');
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   const selectedShape = SHAPE_DATA[shape];
@@ -84,8 +93,15 @@ export function BespokeCustomizerSection({
         : 'from-[#EBD189] via-[#D7B35A] to-[#E6C776]';
 
   return (
-    <section id="bespoke" className="bg-transparent py-4 sm:py-6">
-      <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
+    <section
+      id="bespoke"
+      className={embedded ? 'bg-transparent' : 'bg-transparent py-4 sm:py-6'}
+    >
+      <div
+        className={
+          embedded ? 'w-full' : 'mx-auto max-w-[1380px] px-6 lg:px-10'
+        }
+      >
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Right Column (RTL Start): Interactive Live Plaque Preview + Craftsmanship Visual */}
           <div className="flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-b from-[#DDE6ED] to-[#EDF2F5] dark:from-[#212636] dark:to-[#191D29] p-6 sm:p-10 lg:col-span-6">
@@ -241,21 +257,37 @@ export function BespokeCustomizerSection({
                 >
                   ۳. انتخاب زنجیر ۱۸ عیار
                 </label>
-                <select
-                  id="bespoke-chain"
+                <Select
                   value={chain}
-                  onChange={(e) => setChain(e.target.value as ChainOption)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-medium text-slate-900 focus:border-[#B23838] focus:outline-none dark:border-slate-700 dark:bg-[#171A25] dark:text-slate-100 cursor-pointer"
-                >
-                  {CHAIN_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                      {CHAIN_SURCHARGE_TOMAN[opt] > 0
+                  onValueChange={(value) => {
+                    if (value) setChain(value as ChainOption);
+                  }}
+                  items={CHAIN_OPTIONS.map((opt) => ({
+                    value: opt,
+                    label: `${opt}${
+                      CHAIN_SURCHARGE_TOMAN[opt] > 0
                         ? ` (+ ${formatToman(CHAIN_SURCHARGE_TOMAN[opt])})`
-                        : ''}
-                    </option>
-                  ))}
-                </select>
+                        : ''
+                    }`,
+                  }))}
+                >
+                  <SelectTrigger
+                    id="bespoke-chain"
+                    className="h-11 w-full rounded-xl border-slate-200 bg-white pr-4 pl-3.5 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-[#171A25] dark:text-slate-100"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CHAIN_OPTIONS.map((opt) => (
+                      <SelectItem key={opt} value={opt}>
+                        {opt}
+                        {CHAIN_SURCHARGE_TOMAN[opt] > 0
+                          ? ` (+ ${formatToman(CHAIN_SURCHARGE_TOMAN[opt])})`
+                          : ''}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               {/* Engraving Input */}
@@ -287,7 +319,7 @@ export function BespokeCustomizerSection({
             <div className="mt-8 flex flex-col gap-4 border-t border-slate-200 dark:border-slate-700/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  برآورد نهایی ({formatPersianNumber(selectedShape.weightGrams)} گرم ·
+                  برآورد نهایی ({formatPersianNumber(selectedShape.weightGrams)} گرم،
                   ۱۸ عیار)
                 </p>
                 <p className="mt-0.5 tabular-nums text-xl font-semibold text-slate-900 dark:text-slate-100">

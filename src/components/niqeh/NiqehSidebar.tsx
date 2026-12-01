@@ -20,7 +20,7 @@ export const GALLERY_NAV_ITEMS: {
   label: string;
 }[] = [
   { id: 'explore', label: 'ویترین' },
-  { id: 'collection', label: 'پلاک‌ها' },
+  { id: 'collection', label: 'مجموعه پلاک‌ها' },
   { id: 'about', label: 'آشنایی با گالری' },
   { id: 'faq', label: 'سوالات متداول' },
 ];
@@ -342,21 +342,80 @@ export function NiqehSidebar({
   );
 
   return (
-    <Sheet
-      open={isOpen && isCompactViewport}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        dir="rtl"
-        aria-label="منوی اصلی گالری"
-        className="w-[272px] bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-l border-slate-200/70 dark:border-slate-800"
+    <>
+      <Sheet
+        open={isOpen && isCompactViewport}
+        onOpenChange={(open) => {
+          if (!open) onClose();
+        }}
       >
-        {mobileSheetBody}
-      </SheetContent>
-    </Sheet>
+        <SheetContent
+          side="right"
+          showCloseButton={false}
+          dir="rtl"
+          aria-label="منوی اصلی گالری"
+          className="w-[272px] bg-[#E3E8F2] p-5 dark:bg-[#1D2230] border-l border-slate-200/70 dark:border-slate-800"
+        >
+          {mobileSheetBody}
+        </SheetContent>
+      </Sheet>
+
+      {/* Desktop Fixed Bottom-Right Support Button (Hover to Reveal Vertical Icons) */}
+      <div className="fixed bottom-5 right-6 z-40 hidden lg:block">
+        <div className="group relative inline-flex items-center justify-center">
+          {/* Vertical icon-only stack centered directly above the support button with hover bridge */}
+          <div
+            role="region"
+            aria-label="راه‌های ارتباطی پشتیبانی"
+            className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 pb-2.5 flex flex-col items-center gap-2 opacity-0 translate-y-2 scale-95 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100"
+          >
+            <button
+              type="button"
+              onClick={() => onQuickMessage('کانال تلگرام گالری: @niqeh_gold')}
+              aria-label="تلگرام NIQEH"
+              title="تلگرام"
+              className="neu-circle flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-all duration-150 hover:scale-110 hover:text-[#229ED9] dark:text-slate-300 dark:hover:text-[#38B6F0] cursor-pointer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 -translate-x-[0.5px] fill-current"
+                aria-hidden="true"
+              >
+                <path d="M21.94 4.66c.2-.9-.32-1.26-.96-1.02L2.64 10.72c-.86.34-.85.83-.15 1.05l4.7 1.47 10.9-6.88c.51-.31.98-.14.6.2L9.86 14.53l-.34 4.86c.5 0 .72-.23 1-.5l2.39-2.32 4.97 3.67c.91.5 1.56.24 1.79-.84L21.94 4.66z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onQuickMessage('صفحه اینستاگرام: @niqeh.gold')}
+              aria-label="اینستاگرام NIQEH"
+              title="اینستاگرام"
+              className="neu-circle flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-all duration-150 hover:scale-110 hover:text-[#E1306C] dark:text-slate-300 dark:hover:text-[#F0568C] cursor-pointer"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onQuickMessage('مشاوره تلفنی کارگاه: ۰۲۱-۲۲۰۰۴۸۱۰')}
+              aria-label="تماس با کارگاه"
+              title="تماس تلفنی"
+              className="neu-circle flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-all duration-150 hover:scale-110 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 cursor-pointer"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Support Trigger Button */}
+          <button
+            type="button"
+            aria-label="پشتیبانی و ارتباط با گالری"
+            className="neu-circle flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition-all duration-200 group-hover:scale-105 group-hover:text-[#B23838] dark:text-slate-300 dark:group-hover:text-[#B23838] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B23838]"
+          >
+            <SupportConciergeIcon />
+          </button>
+        </div>
+      </div>
+    </>
   );
 }

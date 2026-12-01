@@ -86,6 +86,5 @@ export interface UserProfile {
 export type DashboardSection =
   | 'overview'
   | 'orders'
-  | 'tracking'
   | 'wishlist'
   | 'account';

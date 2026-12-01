@@ -4,6 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { MinimalArrowLeft } from '@/components/ui/minimal-arrow';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { formatPersianNumber, formatToman } from '../data/products';
 import { GoldPlaqueProduct, PlaqueCategory } from '../types/store';
 
@@ -21,6 +28,15 @@ const CATEGORIES: { id: PlaqueCategory; label: string }[] = [
   { id: 'rectangular', label: 'مستطیل و باریک' },
   { id: 'medallion', label: 'مدالیون و دایره' },
   { id: 'geometric', label: 'هندسی و قاب‌دار' },
+];
+
+const SORT_OPTIONS: {
+  value: 'default' | 'price-asc' | 'weight-desc';
+  label: string;
+}[] = [
+  { value: 'default', label: 'چینش گالری' },
+  { value: 'price-asc', label: 'کمترین قیمت' },
+  { value: 'weight-desc', label: 'بیشترین وزن' },
 ];
 
 export function CollectionSection({
@@ -119,18 +135,29 @@ export function CollectionSection({
                 />
               </div>
 
-              <select
+              <Select
                 value={sortBy}
-                onChange={(e) =>
-                  setSortBy(e.target.value as 'default' | 'price-asc' | 'weight-desc')
-                }
-                aria-label="مرتب‌سازی محصولات"
-                className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-700 focus:border-[#B23838] focus:outline-none dark:border-slate-700 dark:bg-[#1D212F] dark:text-slate-200 cursor-pointer"
+                onValueChange={(value) => {
+                  if (value) {
+                    setSortBy(value as 'default' | 'price-asc' | 'weight-desc');
+                  }
+                }}
+                items={SORT_OPTIONS}
               >
-                <option value="default">چینش گالری</option>
-                <option value="price-asc">کمترین قیمت</option>
-                <option value="weight-desc">بیشترین وزن</option>
-              </select>
+                <SelectTrigger
+                  aria-label="مرتب‌سازی محصولات"
+                  className="h-9 min-w-[148px] rounded-xl border-slate-200 bg-white pr-4 pl-3.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#1D212F] dark:text-slate-200"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="end">
+                  {SORT_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
         </div>
@@ -184,6 +211,7 @@ export function CollectionSection({
                           <img
                             src={product.image}
                             alt={product.name}
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() =>
                               setFailedImages((prev) => ({ ...prev, [product.id]: true }))
@@ -219,11 +247,11 @@ export function CollectionSection({
                     <CardContent className="flex-1 px-5 pt-5 pb-4 sm:px-6">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                         <span>{product.categoryLabel}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                         <span className="tabular-nums">
                           {formatPersianNumber(product.weightGrams)} گرم
                         </span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                         <span>{product.availability}</span>
                       </div>
 
@@ -267,7 +295,7 @@ export function CollectionSection({
                         type="button"
                         size="sm"
                         onClick={() => onQuickAdd(product)}
-                        className="h-9 gap-1.5 rounded-full bg-slate-900 px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#B23838] dark:bg-[#B23838] dark:hover:bg-[#922828] whitespace-nowrap shrink-0 cursor-pointer"
+                        className="h-9 gap-1.5 rounded-full bg-[#B23838] px-4 text-xs font-semibold text-white shadow-xs hover:!bg-[#922828] dark:bg-[#B23838] dark:hover:!bg-[#922828] whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>افزودن</span>

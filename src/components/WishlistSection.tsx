@@ -91,6 +91,7 @@ export function WishlistSection({
                       <img
                         src={product.image}
                         alt={product.name}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                       />
@@ -109,11 +110,11 @@ export function WishlistSection({
                   <CardContent className="flex-1 px-5 pt-5 pb-4 sm:px-6">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <span>{product.categoryLabel}</span>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                       <span className="tabular-nums">
                         {formatPersianNumber(product.weightGrams)} گرم
                       </span>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                       <span>{product.availability}</span>
                     </div>
 

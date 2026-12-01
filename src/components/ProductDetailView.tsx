@@ -127,6 +127,8 @@ export function ProductDetailView({
                   <img
                     src={activeImageSrc}
                     alt={`${product.name} - تصویر ${formatPersianNumber(activeImageIndex + 1)}`}
+                    decoding="async"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover transition-all duration-300"
                   />
@@ -183,6 +185,8 @@ export function ProductDetailView({
                           <img
                             src={imgUrl}
                             alt={`${product.name} - نمای ${formatPersianNumber(idx + 1)}`}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             className="aspect-square w-full object-cover"
                           />
@@ -204,7 +208,7 @@ export function ProductDetailView({
                 </div>
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 dark:bg-[#1B202E]">
                   <Truck className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                  <span>ارسال بیمه‌شده اختصاصی با بسته‌بندی موم‌مهر</span>
+                  <span>ارسال رایگان به سراسر کشور با بسته‌بندی موم‌مهر</span>
                 </div>
               </div>
             </div>
@@ -219,9 +223,9 @@ export function ProductDetailView({
                         <span dir="ltr" className="inline-block font-semibold text-[#B23838]">
                           {product.code}
                         </span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                         <span>{product.categoryLabel}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                         <span>{product.availability}</span>
                       </div>
                       <h1 className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
@@ -466,7 +470,7 @@ export function ProductDetailView({
                     <CardContent className="flex-1 px-5 pt-4 pb-3.5">
                       <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                         <span>{rel.categoryLabel}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="h-2.5 w-px bg-slate-300 dark:bg-slate-600" />
                         <span className="tabular-nums">
                           {formatPersianNumber(rel.weightGrams)} گرم
                         </span>

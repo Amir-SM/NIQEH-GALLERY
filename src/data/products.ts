@@ -3,6 +3,8 @@ import { ChainOption, FinishOption, GoldPlaqueProduct } from '../types/store';
 export const HERO_PLAQUE_IMAGE = '/src/assets/images/hero_gold_plaque_1795893844635.jpg';
 export const HERO_MODEL_PORTRAIT = '/src/assets/images/hero_model_profile_1795895941148.jpg';
 export const ATELIER_CRAFT_IMAGE = '/src/assets/images/atelier_craft_plaques_1795893846858.jpg';
+export const NIQEH_CAMPAIGN_HERO_IMAGE = '/src/assets/images/niqeh_campaign_hero_1796038502766.jpg';
+export const NIQEH_VELVET_CRAFT_IMAGE = '/src/assets/images/niqeh_velvet_craft_1796038503370.jpg';
 
 export const CHAIN_SURCHARGE_TOMAN: Record<ChainOption, number> = {
   'بدون زنجیر': 0,
@@ -32,7 +34,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 3.4,
     dimensionsMm: '۲۴ × ۹ میلی‌متر',
     thicknessMm: '۱.۲ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 24_800_000,
     availability: 'آماده ارسال',
@@ -56,7 +58,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 4.1,
     dimensionsMm: 'قطر ۱۷ میلی‌متر',
     thicknessMm: '۱.۳ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 29_900_000,
     availability: 'آماده ارسال',
@@ -80,7 +82,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 2.9,
     dimensionsMm: '۱۹ × ۱۳ میلی‌متر',
     thicknessMm: '۱.۱ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 21_400_000,
     availability: 'آماده ارسال',
@@ -104,7 +106,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 4.6,
     dimensionsMm: '۱۶ × ۱۶ میلی‌متر',
     thicknessMm: '۱.۴ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 33_500_000,
     availability: 'آماده ارسال',
@@ -128,7 +130,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 5.2,
     dimensionsMm: '۲۶ × ۱۳ میلی‌متر',
     thicknessMm: '۱.۶ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 37_800_000,
     availability: 'ساخت اختصاصی',
@@ -152,7 +154,7 @@ export const GOLD_PLAQUE_PRODUCTS: GoldPlaqueProduct[] = [
     weightGrams: 3.8,
     dimensionsMm: '۱۸ × ۱۶ میلی‌متر',
     thicknessMm: '۱.۳ میلی‌متر',
-    purity: '۱۸ عیار · ۷۵۰',
+    purity: '۱۸ عیار (۷۵۰)',
     goldColor: 'طلای زرد',
     priceToman: 27_600_000,
     availability: 'ساخت اختصاصی',

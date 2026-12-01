@@ -19,9 +19,9 @@ export function NiqehCatalogQueue({
   return (
     <section
       aria-label="پرفروش‌ترین پلاک‌ها"
-      className="flex flex-col justify-center lg:w-[300px] xl:w-[330px] lg:shrink-0"
+      className="flex w-full flex-col justify-center"
     >
-      <div className="rounded-[26px] border border-slate-200/75 bg-white/55 p-5 shadow-2xs backdrop-blur-xs dark:border-slate-700/50 dark:bg-[#191E2B]/70">
+      <div className="rounded-[26px] border border-white/80 bg-[#F7F9FC]/94 p-5 shadow-[0_12px_32px_rgba(166,177,198,0.22)] dark:border-slate-700/60 dark:bg-[#191E2B]/94 dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
         {/* Minimal Section Header */}
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-bold tracking-tight text-[#1D1F27] dark:text-slate-100">
